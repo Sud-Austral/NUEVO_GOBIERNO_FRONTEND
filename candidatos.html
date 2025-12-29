@@ -3,221 +3,208 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Evaluación de Candidatos - Sistema de Gestión</title>
+    <title>Gestión de Candidatos - Sistema de Gestión</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     <style>
         :root {
-            --primary-color: #1e3a8a;
-            --secondary-color: #3b82f6;
-            --accent-color: #60a5fa;
-            --light-bg: #f8fafc;
-            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-        }
-        
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--light-bg);
-            color: #333;
-        }
-        
-        .navbar {
-            background-color: var(--primary-color);
-            box-shadow: var(--card-shadow);
-        }
-        
-        .navbar-brand {
-            font-weight: bold;
-            font-size: 1.4rem;
-        }
-        
-        .nav-link {
-            color: rgba(255, 255, 255, 0.85) !important;
-            transition: all 0.3s;
-            border-radius: 0.25rem;
-            margin: 0 0.2rem;
-        }
-        
-        .nav-link:hover {
-            color: white !important;
-            background-color: rgba(255, 255, 255, 0.1);
-        }
-        
-        .nav-link.active {
-            color: white !important;
-            background-color: var(--secondary-color);
-        }
-        
-        .section-card {
-            background: white;
-            border-radius: 0.5rem;
-            box-shadow: var(--card-shadow);
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
-        }
-        
-        .section-title {
-            color: var(--primary-color);
-            font-weight: 600;
-            margin-bottom: 1rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 2px solid var(--accent-color);
-        }
-        
-        .form-label {
-            font-weight: 500;
-            color: #4b5563;
-        }
-        
-        .form-control, .form-select {
-            border-radius: 0.375rem;
-            border: 1px solid #d1d5db;
-        }
-        
-        .form-control:focus, .form-select:focus {
-            border-color: var(--accent-color);
-            box-shadow: 0 0 0 0.25rem rgba(96, 165, 250, 0.25);
-        }
-        
-        .btn-primary {
-            background-color: var(--primary-color);
-            border-color: var(--primary-color);
-        }
-        
-        .btn-primary:hover {
-            background-color: var(--secondary-color);
-            border-color: var(--secondary-color);
-        }
-        
-        .btn-logout {
-            background-color: #dc2626;
-            border: none;
-            color: white;
-            padding: 0.5rem 1rem;
-            border-radius: 0.25rem;
-            transition: background-color 0.3s;
-        }
-        
-        .btn-logout:hover {
-            background-color: #b91c1c;
-        }
-        
-        .candidate-card {
-            background: white;
-            border-radius: 0.5rem;
-            box-shadow: var(--card-shadow);
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
-            transition: transform 0.3s;
-        }
-        
-        .candidate-card:hover {
-            transform: translateY(-5px);
-        }
-        
-        .candidate-info {
-            display: flex;
-            align-items: center;
-            margin-bottom: 1rem;
-        }
-        
-        .candidate-avatar {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            background-color: var(--accent-color);
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            margin-right: 1rem;
-        }
-        
-        .candidate-details h4 {
-            margin: 0;
-            color: var(--primary-color);
-        }
-        
-        .candidate-details p {
-            margin: 0;
-            color: #6b7280;
-        }
-        
-        .postulation-info {
-            background-color: #f3f4f6;
-            border-radius: 0.375rem;
-            padding: 1rem;
-            margin-bottom: 1rem;
-        }
-        
-        .evaluation-form {
-            background-color: #f9fafb;
-            border-radius: 0.375rem;
-            padding: 1.5rem;
-            margin-top: 1rem;
-        }
-        
-        .message-container {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 1050;
-            max-width: 350px;
-        }
-        
-        .alert {
-            border-radius: 0.5rem;
-            box-shadow: var(--card-shadow);
-        }
-        
-        .loading-spinner {
-            border: 4px solid rgba(0, 0, 0, 0.1);
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            border-left-color: var(--primary-color);
-            animation: spin 1s ease infinite;
-            margin: 0 auto;
-        }
+    --primary-color: #1e3a8a;
+    --secondary-color: #3b82f6;
+    --accent-color: #60a5fa;
+    --light-bg: #f8fafc;
+    --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
 
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        
-        footer {
-            background-color: var(--primary-color);
-            color: white;
-            padding: 1.5rem 0;
-            margin-top: 2rem;
-        }
-        
-        .no-data-message {
-            text-align: center;
-            padding: 2rem;
-            color: #6b7280;
-        }
-        
-        .no-data-message i {
-            font-size: 3rem;
-            color: #d1d5db;
-            margin-bottom: 1rem;
-        }
-        
-        .filter-section {
-            background-color: #f0f4f8;
-            border-radius: 0.375rem;
-            padding: 1rem;
-            margin-bottom: 1rem;
-        }
-        
-        .filter-title {
-            font-weight: 600;
-            color: var(--primary-color);
-            margin-bottom: 0.75rem;
-            font-size: 0.9rem;
-        }
+/* =====================
+   BASE
+===================== */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--light-bg);
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* =====================
+   NAVBAR
+===================== */
+
+.navbar {
+    background-color: var(--primary-color);
+    box-shadow: var(--card-shadow);
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.4rem;
+}
+
+.navbar .nav-link {
+    color: rgba(255, 255, 255, 0.85) !important;
+    transition: all 0.3s;
+    border-radius: 0.25rem;
+    margin: 0 0.2rem;
+}
+
+.navbar .nav-link:hover {
+    color: white !important;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.navbar .nav-link.active {
+    color: white !important;
+    background-color: var(--secondary-color);
+}
+
+/* =====================
+   SECCIONES / CARDS
+===================== */
+
+.section-card,
+.filter-sidebar,
+.candidate-card {
+    background: white;
+    border-radius: 0.5rem;
+    box-shadow: var(--card-shadow);
+}
+
+.section-card {
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.section-title {
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--accent-color);
+}
+
+/* =====================
+   FORMULARIOS
+===================== */
+
+.form-label {
+    font-weight: 500;
+    color: #4b5563;
+}
+
+.form-control,
+.form-select {
+    border-radius: 0.375rem;
+    border: 1px solid #d1d5db;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 0.25rem rgba(96, 165, 250, 0.25);
+}
+
+/* =====================
+   BOTONES
+===================== */
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+
+.btn-logout {
+    background-color: #dc2626;
+    border: none;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 0.25rem;
+}
+
+.btn-logout:hover {
+    background-color: #b91c1c;
+}
+
+/* =====================
+   MODAL
+===================== */
+
+.modal-header {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.modal-body {
+    max-height: 75vh;
+    overflow-y: auto;
+}
+
+/* =====================
+   NAV-TABS (FIX DEFINITIVO)
+===================== */
+
+#myTab {
+    border-bottom: 2px solid #e5e7eb;
+}
+
+/* Tabs INACTIVAS */
+#myTab .nav-link:not(.active) {
+    background-color: #e5e7eb;   /* visible sobre blanco */
+    color: #1f2937;              /* texto oscuro */
+    border: 1px solid #d1d5db;
+    border-bottom: none;
+    margin-right: 4px;
+    border-radius: 0.375rem 0.375rem 0 0;
+    font-weight: 500;
+}
+
+/* Hover inactiva */
+#myTab .nav-link:not(.active):hover {
+    background-color: #dbeafe;
+    color: var(--primary-color);
+}
+
+/* Tab ACTIVA */
+#myTab .nav-link.active {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border: 1px solid var(--primary-color);
+    border-bottom: 2px solid transparent;
+    font-weight: 600;
+}
+
+/* Focus accesible */
+#myTab .nav-link:focus-visible {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+/* Contenido tabs */
+#myTabContent {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-top: none;
+    padding: 1.25rem;
+    border-radius: 0 0 0.5rem 0.5rem;
+}
+
+/* =====================
+   FOOTER
+===================== */
+
+footer {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 1.5rem 0;
+    margin-top: auto;
+}
+
     </style>
 </head>
 <body>
@@ -238,26 +225,25 @@
                             <i class="bi bi-speedometer2 me-1"></i> Dashboard
                         </a>
                     </li>
+                    <!--
                     <li class="nav-item">
                         <a class="nav-link" href="cargos.html">
                             <i class="bi bi-briefcase me-1"></i> Cargos
                         </a>
                     </li>
+                    
+                    -->
                     <li class="nav-item">
-                        <a class="nav-link" href="candidatos.html">
+                        <a class="nav-link active" href="candidatos.html">
                             <i class="bi bi-people me-1"></i> Candidatos
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="postulaciones.html">
-                            <i class="bi bi-file-earmark-text me-1"></i> Postulaciones
+                        <a class="nav-link" href="evaluacion.html">
+                            <i class="bi bi-file-earmark-text me-1"></i>Evaluaciones
                         </a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link active" href="evaluacion.html">
-                            <i class="bi bi-clipboard-check me-1"></i> Evaluación
-                        </a>
-                    </li>
+                    <!--
                     <li class="nav-item">
                         <a class="nav-link" href="comparador.html">
                             <i class="bi bi-bar-chart-line me-1"></i> Comparador
@@ -269,10 +255,16 @@
                         </a>
                     </li>
                     <li class="nav-item">
+                        <a class="nav-link" href="perfil.html">
+                            <i class="bi bi-person-circle me-1"></i> Perfil
+                        </a>
+                    </li>
+                    <li class="nav-item">
                         <a class="nav-link" href="resultados.html">
                             <i class="bi bi-clipboard-data me-1"></i> Resultados
                         </a>
                     </li>
+                    -->
                 </ul>
                 <button class="btn btn-logout" onclick="logout()">
                     <i class="bi bi-box-arrow-right me-1"></i> Cerrar sesión
@@ -285,532 +277,763 @@
     <div class="message-container" id="message-container"></div>
 
     <!-- Contenido principal -->
-    <main class="container-fluid mt-4">
+    <main class="container-fluid mt-4 mb-5">
         <div class="row">
-            <div class="col-12">
-                <h1 class="mb-4">Evaluación de Candidatos</h1>
-            </div>
-        </div>
+            <!-- Sidebar de Filtros y Acciones -->
+            <div class="col-lg-3 mb-4">
+                <div class="filter-sidebar">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h3 class="h5 mb-0 text-primary"><i class="bi bi-sliders me-2"></i>Filtros</h3>
+                    </div>
 
-        <div class="row">
-            <!-- Panel de selección -->
-            <div class="col-md-4">
-                <div class="section-card">
-                    <h3 class="section-title">Seleccionar Candidato y Postulación</h3>
-                    
-                    <!-- Filtros -->
-                    <div class="filter-section">
-                        <div class="filter-title">
-                            <i class="bi bi-funnel me-1"></i>Filtros de búsqueda
+                    <div class="mb-3">
+                        <label for="search-input" class="form-label">Buscar Nombre/RUT</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                            <input type="text" class="form-control" id="search-input" placeholder="Ej. Juan Pérez">
                         </div>
-                        <div class="row">
-                            <div class="col-md-6 mb-2">
-                                <label for="sexo-filter" class="form-label">Sexo:</label>
-                                <select class="form-select form-select-sm" id="sexo-filter">
-                                    <option value="">Todos</option>
-                                    <option value="Masculino">Masculino</option>
-                                    <option value="Femenino">Femenino</option>
-                                    <option value="Otro">Otro</option>
-                                </select>
-                            </div>
-                            <div class="col-md-6 mb-2">
-                                <label for="partido-filter" class="form-label">Partido:</label>
-                                <select class="form-select form-select-sm" id="partido-filter">
-                                    <option value="">Todos</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="d-grid gap-2 mt-2">
-                            <button class="btn btn-sm btn-primary" id="apply-filters-btn">
-                                <i class="bi bi-check-circle me-1"></i>Aplicar filtros
-                            </button>
-                            <button class="btn btn-sm btn-outline-secondary" id="clear-filters-btn">
-                                <i class="bi bi-x-circle me-1"></i>Limpiar filtros
-                            </button>
-                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="filter-partido" class="form-label">Partido Político</label>
+                        <select class="form-select" id="filter-partido">
+                            <option value="">Todos los partidos</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="filter-sexo" class="form-label">Sexo</label>
+                        <select class="form-select" id="filter-sexo">
+                            <option value="">Todos</option>
+                        </select>
                     </div>
                     
                     <div class="mb-3">
-                        <label for="candidato-select" class="form-label">Candidato:</label>
-                        <select class="form-select" id="candidato-select">
-                            <option value="">-- Seleccione un candidato --</option>
+                        <label for="filter-estado" class="form-label">Estado General</label>
+                        <select class="form-select" id="filter-estado">
+                            <option value="">Todos</option>
+                            <option value="activo">Activo</option>
+                            <option value="en revisión">En Revisión</option>
+                            <option value="rechazado">Rechazado</option>
                         </select>
                     </div>
-                    
-                    <div id="postulaciones-container" class="mb-3" style="display: none;">
-                        <label for="postulacion-select" class="form-label">Postulación:</label>
-                        <select class="form-select" id="postulacion-select">
-                            <option value="">-- Seleccione una postulación --</option>
-                        </select>
+
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-primary" id="btn-apply-filters">
+                            <i class="bi bi-filter me-1"></i> Filtrar
+                        </button>
+                        <button class="btn btn-outline-secondary" id="btn-clear-filters">
+                            <i class="bi bi-x-circle me-1"></i> Limpiar
+                        </button>
                     </div>
                     
-                    <!-- Mensaje para cuando no hay postulaciones -->
-                    <div id="no-postulaciones-message" class="alert alert-warning" style="display: none;">
-                        <i class="bi bi-exclamation-triangle me-2"></i>
-                        Este candidato no tiene postulaciones registradas.
-                    </div>
+                    <hr class="my-4">
                     
-                    <div id="loading-candidatos" class="text-center py-3">
-                        <div class="loading-spinner"></div>
-                        <p class="mt-2">Cargando candidatos...</p>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Panel de evaluación -->
-            <div class="col-md-8">
-                <div id="candidate-info" class="candidate-card" style="display: none;">
-                    <h3 class="section-title">Información del Candidato</h3>
-                    
-                    <div class="candidate-info">
-                        <div class="candidate-avatar" id="candidate-avatar">
-                            <i class="bi bi-person-fill"></i>
-                        </div>
-                        <div class="candidate-details">
-                            <h4 id="candidate-name">Nombre del Candidato</h4>
-                            <p id="candidate-party">Partido Político</p>
-                        </div>
-                    </div>
-                    
-                    <div id="postulation-info" class="postulation-info" style="display: none;">
-                        <h5>Información de la Postulación</h5>
-                        <div class="row">
-                            <div class="col-md-6">
-                                <p><strong>Cargo:</strong> <span id="postulation-cargo">-</span></p>
-                                <p><strong>Ámbito:</strong> <span id="postulation-ambito">-</span></p>
-                            </div>
-                            <div class="col-md-6">
-                                <p><strong>Fecha de Postulación:</strong> <span id="postulation-fecha">-</span></p>
-                                <p><strong>Estado:</strong> <span id="postulation-estado">-</span></p>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div id="evaluacion-form" class="evaluation-form" style="display: none;">
-                        <h5>Detalles de la Evaluación</h5>
-                        
-                        <div class="mb-3">
-                            <label for="puntaje-numerico" class="form-label">Puntaje Numérico (0-100):</label>
-                            <input type="number" class="form-control" id="puntaje-numerico" min="0" max="100" step="0.1">
-                        </div>
-                        
-                        <div class="mb-3">
-                            <label for="texto-evaluacion" class="form-label">Texto de Evaluación:</label>
-                            <textarea class="form-control" id="texto-evaluacion" rows="5"></textarea>
-                        </div>
-                        
-                        <button id="crear-evaluacion-btn" class="btn btn-primary">
-                            <i class="bi bi-check-circle me-2"></i>Crear Evaluación
+                    <div class="d-grid">
+                        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#modalCrearCandidato">
+                            <i class="bi bi-person-plus-fill me-1"></i> Nuevo Candidato
                         </button>
                     </div>
                 </div>
-                
-                <div id="no-selection" class="section-card">
-                    <div class="no-data-message">
-                        <i class="bi bi-person-check"></i>
-                        <h4>Seleccione un Candidato</h4>
-                        <p>Para comenzar la evaluación, por favor seleccione un candidato de la lista de la izquierda.</p>
-                    </div>
+            </div>
+
+            <!-- Grid de Candidatos -->
+            <div class="col-lg-9">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="h4 text-primary mb-0">Listado de Candidatos</h2>
+                    <span class="badge bg-secondary rounded-pill" id="total-candidates-badge">0 candidatos</span>
+                </div>
+
+                <div id="loading-overlay" class="text-center py-5">
+                    <div class="loading-spinner mb-3"></div>
+                    <p>Cargando datos de candidatos...</p>
+                </div>
+
+                <div id="candidates-grid" class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4" style="display: none;">
+                    <!-- Los cards de candidatos se inyectarán aquí -->
+                </div>
+
+                <div id="no-candidates-message" class="no-data-message" style="display: none;">
+                    <i class="bi bi-people"></i>
+                    <h4>No se encontraron candidatos</h4>
+                    <p>Intenta ajustar los filtros de búsqueda o agrega un nuevo candidato.</p>
                 </div>
             </div>
         </div>
     </main>
 
     <!-- Footer -->
-    <footer class="mt-5">
+    <footer>
         <div class="container">
             <div class="row">
-                <div class="col-md-6">
-                    <h5>Sistema de Gestión de Candidaturas</h5>
-                    <p>Plataforma integral para la gestión del proceso de selección de cargos gubernamentales</p>
+                <div class="col-md-12 text-center">
+                    <p>&copy; 2023 Gobierno de Chile - Sistema de Gestión de Candidaturas</p>
                 </div>
-                <div class="col-md-3">
-                    <h5>Enlaces rápidos</h5>
-                    <ul class="list-unstyled">
-                        <li><a href="dashboard.html" class="text-white">Dashboard</a></li>
-                        <li><a href="candidatos.html" class="text-white">Candidatos</a></li>
-                        <li><a href="cargos.html" class="text-white">Cargos</a></li>
-                        <li><a href="reportes.html" class="text-white">Reportes</a></li>
-                    </ul>
-                </div>
-                <div class="col-md-3">
-                    <h5>Contacto</h5>
-                    <p>
-                        <i class="bi bi-envelope me-2"></i>info@candidaturas.gob.cl<br>
-                        <i class="bi bi-telephone me-2"></i>+56 2 2345 6789
-                    </p>
-                </div>
-            </div>
-            <hr class="bg-white">
-            <div class="text-center">
-                <p>&copy; 2023 Gobierno de Chile - Todos los derechos reservados</p>
             </div>
         </div>
     </footer>
 
+    <!-- MODAL: VER DETALLES CANDIDATO -->
+    <div class="modal fade" id="modalVerCandidato" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-person-badge me-2"></i>Detalle del Candidato</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <ul class="nav nav-tabs mb-3" id="myTab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile" type="button" role="tab">Información Personal</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="acad-tab" data-bs-toggle="tab" data-bs-target="#acad" type="button" role="tab">Formación</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="exp-tab" data-bs-toggle="tab" data-bs-target="#exp" type="button" role="tab">Experiencia</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="post-tab" data-bs-toggle="tab" data-bs-target="#post" type="button" role="tab">Postulaciones</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="legal-tab" data-bs-toggle="tab" data-bs-target="#legal" type="button" role="tab">Legal</button>
+                        </li>
+                    </ul>
+                    <div class="tab-content" id="myTabContent">
+                        <!-- Pestaña Perfil -->
+                        <div class="tab-pane fade show active" id="profile" role="tabpanel">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <p><strong>RUT:</strong> <span id="view-rut"></span></p>
+                                    <p><strong>Nombre Completo:</strong> <span id="view-nombre"></span></p>
+                                    <p><strong>Sexo:</strong> <span id="view-sexo"></span></p>
+                                    <p><strong>Fecha Nacimiento:</strong> <span id="view-fecha-nac"></span></p>
+                                    <p><strong>Nacionalidad:</strong> <span id="view-nacionalidad"></span></p>
+                                    <p><strong>Estado Civil:</strong> <span id="view-estado-civil"></span></p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p><strong>Partido:</strong> <span id="view-partido"></span></p>
+                                    <p><strong>Estado General:</strong> <span id="view-estado"></span></p>
+                                    <p><strong>Email:</strong> <span id="view-email"></span></p>
+                                    <p><strong>Teléfono:</strong> <span id="view-telefono"></span></p>
+                                    <p><strong>Domicilio:</strong> <span id="view-domicilio"></span></p>
+                                </div>
+                            </div>
+                            <hr>
+                            <h6>Redes Sociales</h6>
+                            <div id="view-redes" class="d-flex gap-2 flex-wrap">
+                                <!-- Iconos redes sociales -->
+                            </div>
+                        </div>
+                        <!-- Pestaña Formación -->
+                        <div class="tab-pane fade" id="acad" role="tabpanel">
+                            <div id="view-lista-formacion">
+                                <!-- Lista dinámica -->
+                            </div>
+                        </div>
+                        <!-- Pestaña Experiencia -->
+                        <div class="tab-pane fade" id="exp" role="tabpanel">
+                            <div id="view-lista-experiencia">
+                                <!-- Lista dinámica -->
+                            </div>
+                        </div>
+                        <!-- Pestaña Postulaciones (NUEVA) -->
+                        <div class="tab-pane fade" id="post" role="tabpanel">
+                            <div id="view-lista-postulaciones">
+                                <div class="text-center text-muted py-3">
+                                    <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
+                                    <span class="ms-2">Cargando postulaciones...</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Pestaña Legal -->
+                        <div class="tab-pane fade" id="legal" role="tabpanel">
+                            <h6>Cargas de interés / Incompatibilidades</h6>
+                            <div id="view-lista-incompatibilidad"></div>
+                            <h6 class="mt-4">Declaraciones Legales</h6>
+                            <div id="view-lista-legales"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: CREAR CANDIDATO (Completo) -->
+    <div class="modal fade" id="modalCrearCandidato" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Registrar Nuevo Candidato</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="form-crear-candidato">
+                        <!-- Datos Personales -->
+                        <h6 class="text-primary border-bottom pb-2 mb-3">1. Datos Personales</h6>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-3">
+                                <label class="form-label">RUT *</label>
+                                <input type="text" class="form-control" name="rut" required placeholder="12345678-9">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Nombres *</label>
+                                <input type="text" class="form-control" name="nombres" required>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Apellido Paterno *</label>
+                                <input type="text" class="form-control" name="apellido_paterno" required>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Apellido Materno</label>
+                                <input type="text" class="form-control" name="apellido_materno">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Sexo *</label>
+                                <select class="form-select" name="id_sexo" id="create-sexo-select" required></select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Fecha Nacimiento</label>
+                                <input type="date" class="form-control" name="fecha_nacimiento">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Nacionalidad</label>
+                                <input type="text" class="form-control" name="nacionalidad" value="Chilena">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Estado Civil</label>
+                                <input type="text" class="form-control" name="estado_civil">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Partido Político *</label>
+                                <select class="form-select" name="id_partido" id="create-partido-select" required></select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Email Contacto</label>
+                                <input type="email" class="form-control" name="contacto_email">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Teléfono Contacto</label>
+                                <input type="text" class="form-control" name="contacto_telefono">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Domicilio</label>
+                                <input type="text" class="form-control" name="domicilio">
+                            </div>
+                        </div>
+
+                        <!-- Formación Dinámica -->
+                        <h6 class="text-primary border-bottom pb-2 mb-3">2. Formación Académica</h6>
+                        <div id="container-formacion-crear" class="mb-4">
+                            <!-- Items dinámicos aquí -->
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline-primary mb-3" onclick="agregarCampoFormacion()">
+                            <i class="bi bi-plus-circle me-1"></i> Agregar Educación
+                        </button>
+
+                        <!-- Experiencia Dinámica -->
+                        <h6 class="text-primary border-bottom pb-2 mb-3">3. Experiencia Laboral</h6>
+                        <div id="container-experiencia-crear" class="mb-4">
+                            <!-- Items dinámicos aquí -->
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline-primary mb-3" onclick="agregarCampoExperiencia()">
+                            <i class="bi bi-plus-circle me-1"></i> Agregar Experiencia
+                        </button>
+
+                        <!-- Cargos Interés -->
+                        <h6 class="text-primary border-bottom pb-2 mb-3">4. Cargos de Interés</h6>
+                        <p class="small text-muted">Seleccione los cargos a los que postulará:</p>
+                        <div id="container-cargos-crear" class="mb-4" style="max-height: 150px; overflow-y: auto; border: 1px solid #eee; padding: 10px; border-radius: 5px;">
+                            <!-- Checkboxes cargados dinámicamente -->
+                        </div>
+
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" onclick="guardarNuevoCandidato()">
+                        <i class="bi bi-save me-1"></i> Guardar Candidato
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        // Configuración de la base URL
+        // Configuración
         const API_BASE_URL = 'https://186.67.61.251:8001';
         let authToken = '';
-        let currentUser = null;
-        let candidatos = [];
-        let postulaciones = [];
+        let allCandidates = [];
         let partidos = [];
-        let filteredCandidatos = [];
+        let sexos = [];
+        let cargos = [];
+        let filteredCandidates = [];
+
+        // Elementos DOM
+        const candidatesGrid = document.getElementById('candidates-grid');
+        const loadingOverlay = document.getElementById('loading-overlay');
+        const noCandidatesMsg = document.getElementById('no-candidates-message');
+        const totalBadge = document.getElementById('total-candidates-badge');
         
         // Inicialización
-        document.addEventListener('DOMContentLoaded', function() {
-            // Obtener token de autenticación del localStorage
+        document.addEventListener('DOMContentLoaded', async function() {
             authToken = localStorage.getItem('authToken');
-            
             if (!authToken) {
-                // Redirigir a la página de login si no hay token
                 window.location.href = 'index.html';
                 return;
             }
-            
-            // Obtener información del usuario
-            try {
-                const userData = localStorage.getItem('userData');
-                if (userData) {
-                    currentUser = JSON.parse(userData);
-                }
-            } catch (error) {
-                console.error('Error al obtener datos del usuario:', error);
-            }
-            
+
+            // Cargar datos maestros
+            await Promise.all([
+                cargarPartidos(),
+                cargarSexos(),
+                cargarCargos()
+            ]);
+
             // Cargar candidatos
-            cargarCandidatos();
-            
-            // Agregar event listeners para los filtros
-            document.getElementById('apply-filters-btn').addEventListener('click', aplicarFiltros);
-            document.getElementById('clear-filters-btn').addEventListener('click', limpiarFiltros);
+            await cargarCandidatos();
+
+            // Listeners de filtros
+            document.getElementById('btn-apply-filters').addEventListener('click', aplicarFiltros);
+            document.getElementById('btn-clear-filters').addEventListener('click', limpiarFiltros);
         });
-        
-        // Función para mostrar mensajes
+
+        // Utilidades
         function mostrarMensaje(mensaje, isError = false) {
-            const messageContainer = document.getElementById('message-container');
+            const container = document.getElementById('message-container');
             const alertClass = isError ? 'alert-danger' : 'alert-success';
             const icon = isError ? 'bi-exclamation-circle-fill' : 'bi-check-circle-fill';
             
-            const messageElement = document.createElement('div');
-            messageElement.className = `alert ${alertClass} alert-dismissible fade show`;
-            messageElement.innerHTML = `
-                <i class="bi ${icon} me-2"></i>${mensaje}
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            `;
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `alert ${alertClass} alert-dismissible fade show`;
+            msgDiv.innerHTML = `<i class="bi ${icon} me-2"></i>${mensaje} <button type="button" class="btn-close" data-bs-dismiss="alert"></button>`;
             
-            messageContainer.appendChild(messageElement);
-            
-            // Eliminar el mensaje después de 5 segundos
-            setTimeout(() => {
-                if (messageElement.parentNode) {
-                    messageElement.parentNode.removeChild(messageElement);
-                }
-            }, 5000);
+            container.appendChild(msgDiv);
+            setTimeout(() => msgDiv.remove(), 5000);
         }
-        
-        // Función para cerrar sesión
+
         function logout() {
-            try {
-                fetch(`${API_BASE_URL}/auth/logout`, {
-                    method: 'POST',
-                    headers: {
-                        'Authorization': `Bearer ${authToken}`
-                    }
-                });
-            } catch (error) {
-                console.error('Error al cerrar sesión:', error);
-            }
-            
-            // Limpiar localStorage
             localStorage.removeItem('authToken');
             localStorage.removeItem('userData');
-            
-            // Redirigir a la página de login
             window.location.href = 'index.html';
         }
-        
-        // Función para cargar candidatos
-        async function cargarCandidatos() {
+
+        async function fetchWithAuth(url, options = {}) {
+            const headers = {
+                'Authorization': `Bearer ${authToken}`,
+                'Content-Type': 'application/json',
+                ...options.headers
+            };
             try {
-                const response = await fetch(`${API_BASE_URL}/candidatos`, {
-                    headers: {
-                        'Authorization': `Bearer ${authToken}`
-                    }
-                });
-                
-                if (response.ok) {
-                    candidatos = await response.json();
-                    filteredCandidatos = [...candidatos]; // Inicialmente, todos los candidatos están filtrados
-                    
-                    // Extraer partidos únicos para el filtro
-                    const partidosUnicos = [...new Set(candidatos.map(c => c.nombre_partido))];
-                    const partidoSelect = document.getElementById('partido-filter');
-                    
-                    // Limpiar opciones existentes (excepto la primera)
-                    while (partidoSelect.options.length > 1) {
-                        partidoSelect.remove(1);
-                    }
-                    
-                    // Agregar opciones de partidos
-                    partidosUnicos.forEach(partido => {
-                        if (partido) { // Solo agregar si no es nulo o vacío
-                            const option = document.createElement('option');
-                            option.value = partido;
-                            option.textContent = partido;
-                            partidoSelect.appendChild(option);
-                        }
-                    });
-                    
-                    // Actualizar selector de candidatos
-                    actualizarSelectorCandidatos();
-                    
-                    // Ocultar indicador de carga
-                    document.getElementById('loading-candidatos').style.display = 'none';
-                } else {
-                    mostrarMensaje('Error al cargar candidatos', true);
-                    document.getElementById('loading-candidatos').innerHTML = `
-                        <div class="alert alert-danger">
-                            <i class="bi bi-exclamation-triangle me-2"></i>
-                            Error al cargar candidatos. Inténtelo de nuevo.
-                        </div>
-                    `;
-                }
+                const response = await fetch(url, { ...options, headers });
+                if (!response.ok) throw new Error(`Error HTTP: ${response.status}`);
+                return await response.json();
             } catch (error) {
-                mostrarMensaje('Error de conexión: ' + error.message, true);
-                document.getElementById('loading-candidatos').innerHTML = `
-                    <div class="alert alert-danger">
-                        <i class="bi bi-exclamation-triangle me-2"></i>
-                        Error de conexión. Verifique su conexión a internet.
+                console.error("Fetch error:", error);
+                throw error;
+            }
+        }
+
+        // Carga de Datos Maestros
+        async function cargarPartidos() {
+            try {
+                partidos = await fetchWithAuth(`${API_BASE_URL}/partidos`);
+                const selectFilter = document.getElementById('filter-partido');
+                const selectCreate = document.getElementById('create-partido-select');
+                
+                partidos.forEach(p => {
+                    // Filtro
+                    const opt = document.createElement('option');
+                    opt.value = p.id_partido;
+                    opt.textContent = p.nombre_partido;
+                    selectFilter.appendChild(opt);
+                    
+                    // Crear
+                    const opt2 = document.createElement('option');
+                    opt2.value = p.id_partido;
+                    opt2.textContent = p.nombre_partido;
+                    selectCreate.appendChild(opt2);
+                });
+            } catch (e) { mostrarMensaje('Error cargando partidos', true); }
+        }
+
+        async function cargarSexos() {
+            try {
+                sexos = await fetchWithAuth(`${API_BASE_URL}/sexo`);
+                const selectFilter = document.getElementById('filter-sexo');
+                const selectCreate = document.getElementById('create-sexo-select');
+                
+                sexos.forEach(s => {
+                    // Filtro
+                    const opt = document.createElement('option');
+                    opt.value = s.detalle;
+                    opt.textContent = s.detalle;
+                    selectFilter.appendChild(opt);
+
+                    // Crear
+                    const opt2 = document.createElement('option');
+                    opt2.value = s.id_sexo;
+                    opt2.textContent = s.detalle;
+                    selectCreate.appendChild(opt2);
+                });
+            } catch (e) { mostrarMensaje('Error cargando sexos', true); }
+        }
+
+        async function cargarCargos() {
+            try {
+                cargos = await fetchWithAuth(`${API_BASE_URL}/cargos`);
+                const container = document.getElementById('container-cargos-crear');
+                
+                cargos.forEach(c => {
+                    const div = document.createElement('div');
+                    div.className = 'form-check';
+                    div.innerHTML = `
+                        <input class="form-check-input" type="checkbox" value="${c.id_cargo}" name="cargos_interes" id="cargo-${c.id_cargo}">
+                        <label class="form-check-label" for="cargo-${c.id_cargo}">
+                            ${c.nombre_cargo} (${c.ambito})
+                        </label>
+                    `;
+                    container.appendChild(div);
+                });
+            } catch (e) { mostrarMensaje('Error cargando cargos', true); }
+        }
+
+        // Lógica Principal de Candidatos
+        async function cargarCandidatos() {
+            loadingOverlay.style.display = 'block';
+            candidatesGrid.style.display = 'none';
+            noCandidatesMsg.style.display = 'none';
+
+            try {
+                allCandidates = await fetchWithAuth(`${API_BASE_URL}/candidatos`);
+                filteredCandidates = [...allCandidates];
+                renderizarCandidatos();
+            } catch (error) {
+                mostrarMensaje('Error al cargar candidatos', true);
+                noCandidatesMsg.style.display = 'block';
+            } finally {
+                loadingOverlay.style.display = 'none';
+            }
+        }
+
+        function renderizarCandidatos() {
+            candidatesGrid.innerHTML = '';
+            totalBadge.textContent = `${filteredCandidates.length} candidatos`;
+
+            if (filteredCandidates.length === 0) {
+                candidatesGrid.style.display = 'none';
+                noCandidatesMsg.style.display = 'block';
+                return;
+            }
+
+            candidatesGrid.style.display = 'flex';
+            noCandidatesMsg.style.display = 'none';
+
+            filteredCandidates.forEach(c => {
+                const iniciales = (c.nombres[0] + (c.apellido_paterno ? c.apellido_paterno[0] : '')).toUpperCase();
+                
+                const card = document.createElement('div');
+                card.className = 'col';
+                card.innerHTML = `
+                    <div class="candidate-card">
+                        <div class="candidate-info">
+                            <div class="candidate-avatar">${iniciales}</div>
+                            <div class="candidate-details">
+                                <h5>${c.nombres} ${c.apellido_paterno} ${c.apellido_materno || ''}</h5>
+                                <p><strong>RUT:</strong> ${c.rut}</p>
+                                <p><span class="badge badge-party">${c.nombre_partido || 'Sin partido'}</span></p>
+                            </div>
+                        </div>
+                        
+                        <div class="row g-2 mb-2 text-center">
+                            <div class="col-6">
+                                <small class="text-muted d-block">Sexo</small>
+                                <span>${c.sexo_detalle || '-'}</span>
+                            </div>
+                            <div class="col-6">
+                                <small class="text-muted d-block">Estado</small>
+                                <span class="badge ${c.estado_general === 'activo' ? 'bg-success' : 'bg-warning text-dark'}">${c.estado_general || 'N/D'}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="card-actions">
+                            <!-- Se eliminó el botón de eliminar -->
+                            <button class="btn btn-sm btn-primary w-100" onclick="verDetalle(${c.id_candidato})">
+                                <i class="bi bi-eye"></i> Ver Detalle
+                            </button>
+                        </div>
                     </div>
                 `;
-            }
-        }
-        
-        // Función para actualizar el selector de candidatos con la lista filtrada
-        function actualizarSelectorCandidatos() {
-            const select = document.getElementById('candidato-select');
-            
-            // Limpiar opciones existentes (excepto la primera)
-            while (select.options.length > 1) {
-                select.remove(1);
-            }
-            
-            // Agregar opciones de candidatos filtrados
-            filteredCandidatos.forEach(candidato => {
-                const option = document.createElement('option');
-                option.value = candidato.id_candidato;
-                option.textContent = `${candidato.nombres} ${candidato.apellido_paterno} ${candidato.apellido_materno || ''}`;
-                select.appendChild(option);
+                candidatesGrid.appendChild(card);
             });
-            
-            // Limpiar selección actual
-            select.value = '';
-            
-            // Ocultar elementos relacionados con postulaciones
-            document.getElementById('postulaciones-container').style.display = 'none';
-            document.getElementById('evaluacion-form').style.display = 'none';
-            document.getElementById('no-postulaciones-message').style.display = 'none';
-            document.getElementById('candidate-info').style.display = 'none';
-            document.getElementById('no-selection').style.display = 'block';
         }
-        
-        // Función para aplicar filtros
+
         function aplicarFiltros() {
-            const sexoFilter = document.getElementById('sexo-filter').value;
-            const partidoFilter = document.getElementById('partido-filter').value;
-            
-            // Filtrar candidatos según los criterios seleccionados
-            filteredCandidatos = candidatos.filter(candidato => {
-                let cumpleSexo = !sexoFilter || candidato.sexo_detalle === sexoFilter;
-                let cumplePartido = !partidoFilter || candidato.nombre_partido === partidoFilter;
-                
-                return cumpleSexo && cumplePartido;
+            const search = document.getElementById('search-input').value.toLowerCase();
+            const partido = document.getElementById('filter-partido').value;
+            const sexo = document.getElementById('filter-sexo').value;
+            const estado = document.getElementById('filter-estado').value;
+
+            filteredCandidates = allCandidates.filter(c => {
+                const matchSearch = (c.nombres + ' ' + c.apellido_paterno + ' ' + c.apellido_materno + ' ' + c.rut).toLowerCase().includes(search);
+                const matchPartido = partido ? c.id_partido == partido : true;
+                const matchSexo = sexo ? c.sexo_detalle === sexo : true;
+                const matchEstado = estado ? c.estado_general === estado : true;
+
+                return matchSearch && matchPartido && matchSexo && matchEstado;
             });
-            
-            // Actualizar selector de candidatos
-            actualizarSelectorCandidatos();
-            
-            // Mostrar mensaje con el número de resultados
-            mostrarMensaje(`Se encontraron ${filteredCandidatos.length} candidatos con los filtros aplicados.`);
+
+            renderizarCandidatos();
+            mostrarMensaje(`${filteredCandidates.length} resultados encontrados.`);
         }
-        
-        // Función para limpiar filtros
+
         function limpiarFiltros() {
-            document.getElementById('sexo-filter').value = '';
-            document.getElementById('partido-filter').value = '';
+            document.getElementById('search-input').value = '';
+            document.getElementById('filter-partido').value = '';
+            document.getElementById('filter-sexo').value = '';
+            document.getElementById('filter-estado').value = '';
             
-            // Restaurar lista completa de candidatos
-            filteredCandidatos = [...candidatos];
-            
-            // Actualizar selector de candidatos
-            actualizarSelectorCandidatos();
-            
-            // Mostrar mensaje
-            mostrarMensaje('Filtros eliminados. Mostrando todos los candidatos.');
+            filteredCandidates = [...allCandidates];
+            renderizarCandidatos();
         }
-        
-        // Función para cargar postulaciones cuando se selecciona un candidato
-        document.getElementById('candidato-select').addEventListener('change', async function() {
-            const candidatoId = this.value;
-            
-            // Ocultar todos los elementos relacionados con postulaciones
-            document.getElementById('postulaciones-container').style.display = 'none';
-            document.getElementById('evaluacion-form').style.display = 'none';
-            document.getElementById('no-postulaciones-message').style.display = 'none';
-            document.getElementById('candidate-info').style.display = 'none';
-            document.getElementById('no-selection').style.display = 'block';
-            
-            if (!candidatoId) {
-                return;
-            }
-            
-            // Buscar el candidato en la lista filtrada
-            const candidato = filteredCandidatos.find(c => c.id_candidato == candidatoId);
-            if (candidato) {
-                document.getElementById('candidate-name').textContent = `${candidato.nombres} ${candidato.apellido_paterno} ${candidato.apellido_materno || ''}`;
-                
-                // Obtener iniciales del nombre para el avatar
-                const nombres = candidato.nombres.split(' ');
-                const apellidos = [candidato.apellido_paterno, candidato.apellido_materno].filter(Boolean);
-                const iniciales = [
-                    nombres[0] ? nombres[0][0] : '',
-                    apellidos[0] ? apellidos[0][0] : ''
-                ].join('').toUpperCase();
-                
-                document.getElementById('candidate-avatar').textContent = iniciales || '<i class="bi bi-person-fill"></i>';
-                
-                // Mostrar información del partido si está disponible
-                if (candidato.nombre_partido) {
-                    document.getElementById('candidate-party').textContent = candidato.nombre_partido;
-                } else {
-                    document.getElementById('candidate-party').textContent = 'Sin información de partido';
-                }
-                
-                document.getElementById('candidate-info').style.display = 'block';
-                document.getElementById('no-selection').style.display = 'none';
-            }
-            
+
+        // --- VER DETALLE ---
+        async function verDetalle(id) {
+            const candidato = allCandidates.find(c => c.id_candidato === id);
+            if (!candidato) return;
+
+            // Llenar pestaña perfil
+            document.getElementById('view-rut').textContent = candidato.rut;
+            document.getElementById('view-nombre').textContent = `${candidato.nombres} ${candidato.apellido_paterno} ${candidato.apellido_materno || ''}`;
+            document.getElementById('view-sexo').textContent = candidato.sexo_detalle || '-';
+            document.getElementById('view-fecha-nac').textContent = candidato.fecha_nacimiento || '-';
+            document.getElementById('view-nacionalidad').textContent = candidato.nacionalidad || '-';
+            document.getElementById('view-estado-civil').textContent = candidato.estado_civil || '-';
+            document.getElementById('view-partido').textContent = candidato.nombre_partido || '-';
+            document.getElementById('view-estado').textContent = candidato.estado_general || '-';
+            document.getElementById('view-email').textContent = candidato.contacto_email || '-';
+            document.getElementById('view-telefono').textContent = candidato.contacto_telefono || '-';
+            document.getElementById('view-domicilio').textContent = candidato.domicilio || '-';
+
+            // Redes Sociales
+            const redesDiv = document.getElementById('view-redes');
+            redesDiv.innerHTML = '';
+            if (candidato.facebook) redesDiv.innerHTML += `<a href="#" class="btn btn-sm btn-outline-primary"><i class="bi bi-facebook"></i></a>`;
+            if (candidato.linkedin) redesDiv.innerHTML += `<a href="#" class="btn btn-sm btn-outline-primary"><i class="bi bi-linkedin"></i></a>`;
+            if (candidato.x_twitter) redesDiv.innerHTML += `<a href="#" class="btn btn-sm btn-outline-primary"><i class="bi bi-twitter-x"></i></a>`;
+            if (redesDiv.innerHTML === '') redesDiv.innerHTML = '<span class="text-muted small">Sin redes registradas</span>';
+
+            // Obtener datos relacionados del backend
             try {
-                const response = await fetch(`${API_BASE_URL}/postulaciones?id_candidato=${candidatoId}`, {
-                    headers: {
-                        'Authorization': `Bearer ${authToken}`
-                    }
+                // Formación
+                const formacion = await fetchWithAuth(`${API_BASE_URL}/formacion-academica?id_candidato=${id}`);
+                const formContainer = document.getElementById('view-lista-formacion');
+                formContainer.innerHTML = formacion.length ? '' : '<p class="text-muted">Sin registro académico.</p>';
+                formacion.forEach(f => {
+                    formContainer.innerHTML += `
+                        <div class="card mb-2">
+                            <div class="card-body py-2">
+                                <h6 class="mb-1">${f.titulo_grado || 'Título no especificado'}</h6>
+                                <small class="text-muted d-block">${f.institucion} - ${f.anio_egreso}</small>
+                            </div>
+                        </div>
+                    `;
                 });
+
+                // Experiencia
+                const exp = await fetchWithAuth(`${API_BASE_URL}/experiencia-laboral?id_candidato=${id}`);
+                const expContainer = document.getElementById('view-lista-experiencia');
+                expContainer.innerHTML = exp.length ? '' : '<p class="text-muted">Sin experiencia laboral registrada.</p>';
+                exp.forEach(e => {
+                    expContainer.innerHTML += `
+                        <div class="card mb-2">
+                            <div class="card-body py-2">
+                                <h6 class="mb-1">${e.cargo || 'Cargo no especificado'}</h6>
+                                <small class="text-muted d-block">${e.institucion}</small>
+                                <small class="text-muted d-block">${e.fecha_desde} - ${e.fecha_hasta || 'Actualidad'}</small>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                // --- NUEVO: POSTULACIONES ---
+                const postContainer = document.getElementById('view-lista-postulaciones');
+                postContainer.innerHTML = '<div class="text-center text-muted py-3"><div class="spinner-border spinner-border-sm text-primary" role="status"></div><span class="ms-2">Cargando...</span></div>';
                 
-                if (response.ok) {
-                    postulaciones = await response.json();
-                    
-                    if (postulaciones.length === 0) {
-                        // Mostrar mensaje de no hay postulaciones
-                        document.getElementById('no-postulaciones-message').style.display = 'block';
-                    } else {
-                        const select = document.getElementById('postulacion-select');
-                        
-                        // Limpiar opciones existentes (excepto la primera)
-                        while (select.options.length > 1) {
-                            select.remove(1);
-                        }
-                        
-                        // Agregar opciones de postulaciones
-                        postulaciones.forEach(postulacion => {
-                            const option = document.createElement('option');
-                            option.value = postulacion.id_postulacion;
-                            option.textContent = `${postulacion.nombre_cargo} - ${postulacion.fecha_postulacion}`;
-                            select.appendChild(option);
-                        });
-                        
-                        document.getElementById('postulaciones-container').style.display = 'block';
-                    }
+                const postulaciones = await fetchWithAuth(`${API_BASE_URL}/postulaciones?id_candidato=${id}`);
+                
+                postContainer.innerHTML = '';
+                if (postulaciones.length === 0) {
+                    postContainer.innerHTML = '<p class="text-muted">Este candidato no tiene postulaciones registradas actualmente.</p>';
                 } else {
-                    mostrarMensaje('Error al cargar postulaciones', true);
+                    postulaciones.forEach(p => {
+                        // Color de badge según estado
+                        let badgeClass = 'bg-secondary';
+                        if(p.estado_postulacion === 'aprobada') badgeClass = 'bg-success';
+                        if(p.estado_postulacion === 'rechazada') badgeClass = 'bg-danger';
+                        if(p.estado_postulacion === 'enviada') badgeClass = 'bg-info text-dark';
+
+                        postContainer.innerHTML += `
+                            <div class="card mb-3 border-0 shadow-sm" style="border-left: 5px solid var(--accent-color) !important;">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-start">
+                                        <div>
+                                            <h6 class="fw-bold text-primary mb-1">${p.nombre_cargo}</h6>
+                                            <div class="small text-muted mb-1">
+                                                <i class="bi bi-building me-1"></i> ${p.ambito || 'Nacional'} | 
+                                                <i class="bi bi-layers me-1"></i> ${p.nivel_jerarquico || 'N/D'}
+                                            </div>
+                                        </div>
+                                        <span class="badge ${badgeClass}">${p.estado_postulacion}</span>
+                                    </div>
+                                    <hr class="my-2">
+                                    <div class="d-flex justify-content-between small text-muted">
+                                        <span><i class="bi bi-calendar-event me-1"></i> Fecha: ${p.fecha_postulacion ? new Date(p.fecha_postulacion).toLocaleDateString() : 'N/D'}</span>
+                                        <span><i class="bi bi-hash me-1"></i> ID: ${p.id_postulacion}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    });
                 }
-            } catch (error) {
-                mostrarMensaje('Error de conexión: ' + error.message, true);
+
+                // Incompatibilidades
+                const incomp = await fetchWithAuth(`${API_BASE_URL}/declaraciones-incompatibilidad?id_candidato=${id}`);
+                const incompContainer = document.getElementById('view-lista-incompatibilidad');
+                incompContainer.innerHTML = incomp.length ? '' : '<p class="text-muted">Sin declaraciones.</p>';
+                incomp.forEach(i => {
+                    incompContainer.innerHTML += `<p class="small border-bottom pb-1">${i.tipo_incompatibilidad}: <strong>${i.respuesta}</strong></p>`;
+                });
+
+            } catch (e) {
+                console.error("Error cargando detalles:", e);
+                document.getElementById('view-lista-postulaciones').innerHTML = '<p class="text-danger">Error al cargar postulaciones.</p>';
             }
-        });
-        
-        // Función para mostrar el formulario de evaluación cuando se selecciona una postulación
-        document.getElementById('postulacion-select').addEventListener('change', function() {
-            const postulacionId = this.value;
-            
-            if (postulacionId) {
-                // Buscar la postulación seleccionada
-                const postulacion = postulaciones.find(p => p.id_postulacion == postulacionId);
-                
-                if (postulacion) {
-                    // Mostrar información de la postulación
-                    document.getElementById('postulation-cargo').textContent = postulacion.nombre_cargo || 'N/A';
-                    document.getElementById('postulation-ambito').textContent = postulacion.ambito || 'N/A';
-                    document.getElementById('postulation-fecha').textContent = postulacion.fecha_postulacion || 'N/A';
-                    document.getElementById('postulation-estado').textContent = postulacion.estado || 'N/A';
-                    
-                    document.getElementById('postulation-info').style.display = 'block';
-                    document.getElementById('evaluacion-form').style.display = 'block';
-                }
-            } else {
-                document.getElementById('postulation-info').style.display = 'none';
-                document.getElementById('evaluacion-form').style.display = 'none';
-            }
-        });
-        
-        // Función para crear evaluación
-        document.getElementById('crear-evaluacion-btn').addEventListener('click', async function() {
-            const postulacionId = document.getElementById('postulacion-select').value;
-            const puntajeNumerico = document.getElementById('puntaje-numerico').value;
-            const textoEvaluacion = document.getElementById('texto-evaluacion').value;
-            
-            if (!postulacionId) {
-                mostrarMensaje('Por favor seleccione una postulación', true);
+
+            const modal = new bootstrap.Modal(document.getElementById('modalVerCandidato'));
+            modal.show();
+        }
+
+        // --- CREAR CANDIDATO (Formulario Dinámico) ---
+        function agregarCampoFormacion() {
+            const container = document.getElementById('container-formacion-crear');
+            const id = Date.now();
+            const div = document.createElement('div');
+            div.className = 'dynamic-list-item row g-2';
+            div.id = `formacion-${id}`;
+            div.innerHTML = `
+                <button type="button" class="btn-remove-item" onclick="document.getElementById('formacion-${id}').remove()"><i class="bi bi-x-lg"></i></button>
+                <div class="col-md-4"><input type="text" class="form-control" name="fa_titulo" placeholder="Título/Grado" required></div>
+                <div class="col-md-4"><input type="text" class="form-control" name="fa_institucion" placeholder="Institución"></div>
+                <div class="col-md-2"><input type="number" class="form-control" name="fa_anio" placeholder="Año"></div>
+                <div class="col-md-2"><input type="text" class="form-control" name="fa_campo" placeholder="Área"></div>
+            `;
+            container.appendChild(div);
+        }
+
+        function agregarCampoExperiencia() {
+            const container = document.getElementById('container-experiencia-crear');
+            const id = Date.now();
+            const div = document.createElement('div');
+            div.className = 'dynamic-list-item row g-2';
+            div.id = `exp-${id}`;
+            div.innerHTML = `
+                <button type="button" class="btn-remove-item" onclick="document.getElementById('exp-${id}').remove()"><i class="bi bi-x-lg"></i></button>
+                <div class="col-md-4"><input type="text" class="form-control" name="el_cargo" placeholder="Cargo" required></div>
+                <div class="col-md-4"><input type="text" class="form-control" name="el_institucion" placeholder="Institución/Empresa"></div>
+                <div class="col-md-2"><input type="text" class="form-control" name="el_desde" placeholder="Desde (YYYY)"></div>
+                <div class="col-md-2"><input type="text" class="form-control" name="el_hasta" placeholder="Hasta (YYYY)"></div>
+            `;
+            container.appendChild(div);
+        }
+
+        async function guardarNuevoCandidato() {
+            const form = document.getElementById('form-crear-candidato');
+            if (!form.checkValidity()) {
+                form.reportValidity();
                 return;
             }
-            
-            if (!puntajeNumerico && !textoEvaluacion) {
-                mostrarMensaje('Por favor ingrese al menos un puntaje numérico o un texto de evaluación', true);
-                return;
-            }
-            
-            const evaluacionData = {
-                id_postulacion: parseInt(postulacionId),
-                id_usuario_evaluador: currentUser ? currentUser.id : 1,
-                puntaje_numerico: puntajeNumerico ? parseFloat(puntajeNumerico) : null,
-                texto_evaluacion: textoEvaluacion || null
+
+            const formData = new FormData(form);
+            const candidatoBase = Object.fromEntries(formData.entries());
+
+            // Construir arrays dinámicos
+            const itemsFormacion = document.querySelectorAll('#container-formacion-crear .dynamic-list-item');
+            const formacionArray = Array.from(itemsFormacion).map((item, index) => ({
+                titulo_grado: item.querySelector('[name="fa_titulo"]').value,
+                institucion: item.querySelector('[name="fa_institucion"]').value,
+                anio_egreso: item.querySelector('[name="fa_anio"]').value,
+                campo_estudio: item.querySelector('[name="fa_campo"]').value,
+                orden: index + 1
+            }));
+
+            const itemsExp = document.querySelectorAll('#container-experiencia-crear .dynamic-list-item');
+            const expArray = Array.from(itemsExp).map((item, index) => ({
+                cargo: item.querySelector('[name="el_cargo"]').value,
+                institucion: item.querySelector('[name="el_institucion"]').value,
+                fecha_desde: item.querySelector('[name="el_desde"]').value || null,
+                fecha_hasta: item.querySelector('[name="el_hasta"]').value || null,
+                orden: index + 1
+            }));
+
+            // Cargos seleccionados
+            const checkboxes = document.querySelectorAll('input[name="cargos_interes"]:checked');
+            const cargosArray = Array.from(checkboxes).map(cb => ({ id_cargo: parseInt(cb.value) }));
+
+            // Estructura final según backend /candidatos-completo
+            const payload = {
+                candidato: {
+                    rut: candidatoBase.rut,
+                    nombres: candidatoBase.nombres,
+                    apellido_paterno: candidatoBase.apellido_paterno,
+                    apellido_materno: candidatoBase.apellido_materno,
+                    id_sexo: parseInt(candidatoBase.id_sexo),
+                    id_partido: parseInt(candidatoBase.id_partido),
+                    fecha_nacimiento: candidatoBase.fecha_nacimiento || null,
+                    nacionalidad: candidatoBase.nacionalidad,
+                    estado_civil: candidatoBase.estado_civil,
+                    contacto_email: candidatoBase.contacto_email,
+                    contacto_telefono: candidatoBase.contacto_telefono,
+                    domicilio: candidatoBase.domicilio,
+                    estado_general: 'en revisión'
+                },
+                formacion_academica: formacionArray,
+                experiencia_laboral: expArray,
+                cargos_interes: cargosArray,
+                declaraciones_incompatibilidad: [], 
+                declaraciones_legales: [],
+                referencias: []
             };
-            
+
             try {
-                const response = await fetch(`${API_BASE_URL}/evaluaciones-humanas`, {
+                const res = await fetch(`${API_BASE_URL}/candidatos-completo`, {
                     method: 'POST',
                     headers: {
-                        'Content-Type': 'application/json',
-                        'Authorization': `Bearer ${authToken}`
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json'
                     },
-                    body: JSON.stringify(evaluacionData)
+                    body: JSON.stringify(payload)
                 });
-                
-                if (response.ok) {
-                    const data = await response.json();
-                    mostrarMensaje(`Evaluación creada exitosamente con ID: ${data.id_evaluacion_humana}`);
-                    
-                    // Limpiar formulario
-                    document.getElementById('candidato-select').value = '';
-                    document.getElementById('postulaciones-container').style.display = 'none';
-                    document.getElementById('evaluacion-form').style.display = 'none';
-                    document.getElementById('no-postulaciones-message').style.display = 'none';
-                    document.getElementById('candidate-info').style.display = 'none';
-                    document.getElementById('no-selection').style.display = 'block';
-                    document.getElementById('postulacion-select').value = '';
-                    document.getElementById('puntaje-numerico').value = '';
-                    document.getElementById('texto-evaluacion').value = '';
+
+                if (res.ok) {
+                    mostrarMensaje('Candidato creado exitosamente');
+                    bootstrap.Modal.getInstance(document.getElementById('modalCrearCandidato')).hide();
+                    form.reset();
+                    document.getElementById('container-formacion-crear').innerHTML = '';
+                    document.getElementById('container-experiencia-crear').innerHTML = '';
+                    cargarCandidatos(); // Recargar lista
                 } else {
-                    const errorData = await response.json();
-                    mostrarMensaje(errorData.message || 'Error al crear evaluación', true);
+                    const err = await res.json();
+                    mostrarMensaje(`Error: ${err.message || 'No se pudo crear'}`, true);
                 }
-            } catch (error) {
-                mostrarMensaje('Error de conexión: ' + error.message, true);
+            } catch (e) {
+                mostrarMensaje('Error de conexión al guardar', true);
             }
-        });
+        }
     </script>
 </body>
 </html>
